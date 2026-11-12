@@ -110,6 +110,7 @@ MixCheckEditor::MixCheckEditor (MixCheckProcessor& p)
     profileInfo.setColour (juce::Label::textColourId, colours::dim);
     profileInfo.setFont (juce::FontOptions (14.0f));
     profileInfo.setJustificationType (juce::Justification::topLeft);
+    profileInfo.setMinimumHorizontalScale (1.0f);
     addAndMakeVisible (profileInfo);
 
     setResizable (true, true);

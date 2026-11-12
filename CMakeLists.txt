@@ -76,3 +76,20 @@ if(MIXCHECK_BUILD_PLUGIN)
             juce::juce_recommended_lto_flags
             juce::juce_recommended_warning_flags)
 endif()
+
+# ---------------------------------------------------------------------------
+# UI snapshot tool (renders the editor to tests/results/ui_snapshot.png)
+# ---------------------------------------------------------------------------
+if(MIXCHECK_BUILD_PLUGIN)
+    juce_add_console_app(mixcheck_snapshot PRODUCT_NAME "mixcheck_snapshot")
+    target_sources(mixcheck_snapshot PRIVATE
+        tests/ui_snapshot.cpp
+        src/plugin/PluginProcessor.cpp
+        src/plugin/PluginEditor.cpp)
+    target_include_directories(mixcheck_snapshot PRIVATE src/plugin)
+    target_compile_definitions(mixcheck_snapshot PRIVATE
+        JucePlugin_Name="AED MixCheck" JucePlugin_VersionString="1.0.0"
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_link_libraries(mixcheck_snapshot PRIVATE mixcheck_dsp juce::juce_audio_utils
+        juce::juce_recommended_config_flags)
+endif()

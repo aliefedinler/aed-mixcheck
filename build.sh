@@ -15,6 +15,8 @@ cmake --build build --config Release -j"$(sysctl -n hw.ncpu)"
 echo "== Offline DSP tests"
 ./build/mixcheck_tests --results tests/results
 
+[[ -x tools/venv/bin/python ]] && tools/venv/bin/python tests/plot_results.py || true
+
 echo "== Signing (ad-hoc) and installing to $DEST"
 codesign --force --deep -s - "$BUNDLE"
 mkdir -p "$DEST"

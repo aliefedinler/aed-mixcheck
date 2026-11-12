@@ -1,5 +1,5 @@
 Started validating: /Users/aed/Library/Audio/Plug-Ins/VST3/AED MixCheck.vst3
-Random seed: 0x59e3095
+Random seed: 0x788f639
 Validation started
 Strictness level: 10
 -----------------------------------------------------------------
