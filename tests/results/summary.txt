@@ -1,0 +1,77 @@
+AED MixCheck offline tests
+
+=== Profile frequency response vs profile table (fs = 48000 Hz, tolerance +-1 dB) ===
+  PASS  OFF        max deviation 0.001 dB (stepped sine @ 20159 Hz)
+  PASS  Phone      max deviation 0.008 dB (pink noise @ 198 Hz)
+  PASS  Laptop     max deviation 0.017 dB (sweep @ 62 Hz)
+  PASS  Earbuds    max deviation 0.010 dB (sweep @ 25 Hz)
+  PASS  Car        max deviation 0.214 dB (sweep @ 25 Hz)
+  PASS  BT Speaker max deviation 0.067 dB (sweep @ 31 Hz)
+  PASS  Mono       max deviation 0.001 dB (stepped sine @ 20159 Hz)
+
+=== Profile frequency response vs profile table (fs = 44100 Hz, tolerance +-1 dB) ===
+  PASS  OFF        max deviation 0.000 dB (stepped sine @ 198 Hz)
+  PASS  Phone      max deviation 0.008 dB (pink noise @ 198 Hz)
+  PASS  Laptop     max deviation 0.015 dB (sweep @ 62 Hz)
+  PASS  Earbuds    max deviation 0.009 dB (sweep @ 25 Hz)
+  PASS  Car        max deviation 0.197 dB (sweep @ 25 Hz)
+  PASS  BT Speaker max deviation 0.061 dB (sweep @ 31 Hz)
+  PASS  Mono       max deviation 0.000 dB (stepped sine @ 198 Hz)
+
+=== Stepped-sine spot check at fs = 44100 Hz (+-1 dB) ===
+  PASS  Phone      max deviation 0.003 dB
+  PASS  Laptop     max deviation 0.001 dB
+  PASS  Earbuds    max deviation 0.000 dB
+  PASS  Car        max deviation 0.000 dB
+  PASS  BT Speaker max deviation 0.001 dB
+  PASS  Mono       max deviation 0.000 dB
+
+=== Stepped-sine spot check at fs = 96000 Hz (+-1 dB) ===
+  PASS  Phone      max deviation 0.003 dB
+  PASS  Laptop     max deviation 0.001 dB
+  PASS  Earbuds    max deviation 0.000 dB
+  PASS  Car        max deviation 0.000 dB
+  PASS  BT Speaker max deviation 0.001 dB
+  PASS  Mono       max deviation 0.000 dB
+
+=== HD-25 correction vs AutoEq parametric EQ (fs = 48000 Hz, tolerance +-0.5 dB) ===
+  PASS  C++ coefficient table vs AutoEq: max deviation 0.0000 dB (120 points, 1/12 oct)
+  PASS  measured plugin output vs AutoEq: max deviation 0.0004 dB (at 12177 Hz)
+
+=== HD-25 correction vs AutoEq parametric EQ (fs = 44100 Hz, tolerance +-0.5 dB) ===
+  PASS  C++ coefficient table vs AutoEq: max deviation 0.0000 dB (120 points, 1/12 oct)
+  PASS  measured plugin output vs AutoEq: max deviation 0.0014 dB (at 18246 Hz)
+
+=== LUFS / true-peak meter (BS.1770-4) ===
+  PASS  1 kHz sine -20 dBFS, one channel: integrated -23.00 LUFS, short-term -23.00 (expect -23.00, 'about -23')
+  PASS  1 kHz sine -20 dBFS, both channels: integrated -19.99 LUFS, short-term -19.99 (expect -19.99, 'about -20')
+  PASS  EBU 3341 #1 stereo 1 kHz -23 dBFS: M -22.99 S -22.99 I -22.99 (expect -23.0 +-0.1)
+  PASS  EBU 3341 #2 stereo 1 kHz -33 dBFS: I -32.99 (expect -33.0 +-0.1)
+  PASS  EBU 3341 #3 relative gate (-36/-23/-36 dBFS): I -23.01 (expect -23.0 +-0.1)
+  PASS  EBU 3341 #4 absolute+relative gate (-72/-36/-23/-36/-72): I -23.01 (expect -23.0 +-0.1)
+  PASS  stereo pink noise -20 dBFS RMS: integrated -17.37 LUFS, short-term -17.34 (FFT-domain K-weighted reference -17.37)
+  PASS  true peak, fs/4 sine at 45 deg (sample peak -3.01 dBFS): -0.05 dBTP (expect ~0.0)
+  PASS  true peak, 997 Hz sine -6 dBFS: -6.00 dBTP (expect -6.0)
+  PASS  meter reads the input (pre-simulation): spread across profiles 0.0000 LU
+
+=== Level match (pink noise at -14 LUFS, tolerance +-0.5 LU) ===
+  PASS  OFF        baked  +0.00 dB | without match  -0.00 LU | with match -0.00 LU
+  PASS  Phone      baked  +0.72 dB | without match  -0.72 LU | with match +0.00 LU
+  PASS  Laptop     baked  +1.89 dB | without match  -1.89 LU | with match +0.00 LU
+  PASS  Earbuds    baked  -0.42 dB | without match  +0.42 LU | with match +0.00 LU
+  PASS  Car        baked  +0.24 dB | without match  -0.24 LU | with match +0.00 LU
+  PASS  BT Speaker baked  +1.38 dB | without match  -1.38 LU | with match +0.00 LU
+  PASS  Mono       baked  +0.87 dB | without match  -0.87 LU | with match +0.00 LU
+
+=== Click-free switching (220 Hz sine, -18 dBFS) ===
+  82 profile transitions + HD-25/level-match/driver-seat toggles
+  max |2nd difference|: steady 1.28e-04, smoothed switching 1.28e-04, hard switch (no fade) 1.29e-01
+  PASS  detector sensitivity: hard switch is 1011.2x steady state
+  PASS  smoothed switching stays within 1.00x of steady state (limit 1.25x)
+
+=== Safety limiter (-0.3 dBFS) + misc ===
+  PASS  hot input (+3.5 dBFS overs, car + HD-25): output sample peak -0.300 dBFS (ceiling -0.3)
+  PASS  latency 47 samples at 48 kHz (1 ms look-ahead)
+  PASS  road noise at -30 dBFS setting: measured -30.22 dBFS RMS
+
+RESULT: 52/52 checks passed

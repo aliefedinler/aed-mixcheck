@@ -1,0 +1,8 @@
+profile,baked_offset_db,delta_lm_off_lu,delta_lm_on_lu
+OFF,0.00,-0.001,-0.001
+Phone,0.72,-0.718,0.002
+Laptop,1.89,-1.888,0.002
+Earbuds,-0.42,0.421,0.001
+Car,0.24,-0.238,0.002
+BT Speaker,1.38,-1.376,0.004
+Mono,0.87,-0.869,0.001

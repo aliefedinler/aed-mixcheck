@@ -1,0 +1,5 @@
+metric,value
+steady_state_max_d2,0.000127628
+smoothed_switching_max_d2,0.00012818
+hard_switch_max_d2,0.129057
+transitions,82
