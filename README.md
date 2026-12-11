@@ -6,6 +6,28 @@ A VST3 plugin for checking how your mix will translate. It goes last on the mast
 
 ![UI](tests/results/ui_snapshot.png)
 
+## How it was built
+
+Designed by **Ali Efe Dinler** (producer, releasing as AED) and written by **Claude Code** in a single overnight autonomous run. Ali Efe wrote the spec: which devices to simulate, the signal chain, his own headphones, the rule of original design only (no copying commercial plugins), and the bar for "done". Claude Code then built, tested and documented it without supervision.
+
+The point of the setup is that the AI's work can be checked without trusting it:
+
+- **52 offline DSP tests** (`tests/`) check each profile's frequency response, the loudness matching and the HD 25 correction. The correction is tested against a curve computed by AutoEq's own Python code, independent of the C++ filter table.
+- **pluginval at strictness 10**, the strictest level of the standard VST3 plugin validator, passes. Raw output is in `tests/results/`.
+- **[DECISIONS.md](DECISIONS.md)** logs every judgment call with its reason, including where the spec couldn't be followed exactly (no oratory1990 measurement of the HD 25 existed, so a crinacle GRAS measurement was used and the choice is explained).
+- **[REPORT.md](REPORT.md)** lists what was skipped and why, and **[LISTENING_CHECKLIST.md](LISTENING_CHECKLIST.md)** is the human step: comparing each simulation against the real phone, laptop and earbuds.
+
+Commits written by Claude carry a `Co-Authored-By` line.
+
+## Build from source
+
+macOS with Xcode Command Line Tools and CMake. JUCE is downloaded at configure time.
+
+```bash
+./build.sh               # build, run the offline tests, sign ad hoc, install to ~/Library/Audio/Plug-Ins/VST3
+./build.sh --pluginval   # also run pluginval at strictness 10 (needs tools/pluginval)
+```
+
 ## Load it in Ableton Live
 
 1. The plugin is installed at `~/Library/Audio/Plug-Ins/VST3/AED MixCheck.vst3`.
@@ -73,3 +95,9 @@ build.sh            one-command rebuild/test/install
 ```
 
 Requirements: Xcode Command Line Tools and CMake (`brew install cmake`). JUCE 8.0.15 is fetched automatically. The plots need `tools/venv` (numpy and matplotlib), which is optional.
+
+## Credits
+
+- [JUCE](https://juce.com) plugin framework, fetched at build time under its own license.
+- HD 25 correction filters from [AutoEq](https://github.com/jaakkopasanen/AutoEq) by Jaakko Pasanen, based on crinacle's GRAS 43AG-7 measurement of the Sennheiser HD 25 Plus.
+- Not affiliated with any commercial mix-translation plugin; the device profiles are original approximations, tuned by ear and by measurement.
